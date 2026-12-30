@@ -27,7 +27,6 @@ Turn plain text into emoji cipher text — and decode it back — entirely on yo
 3. Share the emoji text with your friend 📩
 4. They paste it into the app and tap **Decode** to read it 🔓
 
-> **Example:** `Hello Nahiyan!` → `🌽🍓🥬🍟🥐🍓🥟🧀🫑🥓🍇🍖🍠🧄🧇🥚🥐🍳🍉✨`
 
 ## ▶️ Run It
 
@@ -60,11 +59,11 @@ Emoji-Secret-Hub/
 
 ## 🔐 How the Cipher Works
 
-Text is converted to UTF-8 bytes, encoded as Base64, and each Base64 symbol is mapped to a unique emoji. Decoding reverses the process. Everything happens locally in your browser — nothing is sent to any server.
+Your text is transformed into emoji cipher text right in your browser, and decoding reverses the process. Everything happens locally on your device — your secret messages are never sent to any server.
 
 ## 📌 Project Status
 
-✅ **v1.0.0 released** — see [CHANGELOG.md](CHANGELOG.md) for details. New features are on the way 🚧
+✅ **Nah!Yan Edition released** — see [CHANGELOG.md](CHANGELOG.md) for details. New features are on the way 🚧
 
 ## 🤝 Contributing
 

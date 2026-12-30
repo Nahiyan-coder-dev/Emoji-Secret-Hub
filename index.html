@@ -1,153 +1,515 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Emoji-Secret-Hub 🤫⚡</title>
-<meta name="description" content="A secure, offline-first emoji cipher app to encode and decode secret text messages. Built by Nahiyan.">
-<style>
-  :root{
-    --bg:#0d1117; --card:#161b22; --border:#30363d;
-    --text:#e6edf3; --muted:#8b949e; --accent:#f778ba; --accent2:#79c0ff;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{
-    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    background:radial-gradient(1000px 500px at 50% -10%,#2a1a3a 0%,var(--bg) 60%);
-    color:var(--text);min-height:100vh;display:flex;flex-direction:column;
-    align-items:center;padding:32px 16px;
-  }
-  header{text-align:center;margin-bottom:24px}
-  header h1{font-size:2rem;letter-spacing:.5px}
-  header p{color:var(--muted);margin-top:8px}
-  .badge{display:inline-block;margin-top:12px;padding:4px 12px;border:1px solid var(--border);
-    border-radius:999px;font-size:.8rem;color:var(--accent2)}
-  main{width:100%;max-width:640px;background:var(--card);border:1px solid var(--border);
-    border-radius:16px;padding:24px;box-shadow:0 16px 40px rgba(0,0,0,.45)}
-  label{display:block;font-weight:600;margin:16px 0 8px}
-  label:first-child{margin-top:0}
-  textarea{
-    width:100%;min-height:110px;resize:vertical;padding:14px;border-radius:12px;
-    border:1px solid var(--border);background:var(--bg);color:var(--text);
-    font-size:1.05rem;line-height:1.6;outline:none;
-  }
-  textarea:focus{border-color:var(--accent)}
-  .row{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
-  button{
-    flex:1;min-width:140px;padding:14px;border:none;border-radius:12px;cursor:pointer;
-    font-size:1rem;font-weight:700;color:#0d1117;
-    background:linear-gradient(135deg,var(--accent),var(--accent2));
-    transition:transform .1s ease,opacity .1s ease;
-  }
-  button:hover{opacity:.92}
-  button:active{transform:scale(.98)}
-  button.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
-  #status{min-height:1.4em;margin-top:14px;color:var(--muted);font-size:.9rem;text-align:center}
-  footer{margin-top:24px;color:var(--muted);font-size:.85rem;text-align:center;line-height:1.8}
-  footer a{color:var(--accent2);text-decoration:none}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সাইফার হাব • Nah!Yan Edition 🤫⚡</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700;800&family=JetBrains+Mono:wght@600;800&family=Orbitron:wght@700;900&display=swap');
+        
+        * {
+            font-family: 'Hind Siliguri', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        .cyber-font { font-family: 'Orbitron', sans-serif; }
+
+        /* Deep Cyber Grid Background */
+        body {
+            background-color: #030712;
+            background-image: 
+                radial-gradient(at 50% 0%, rgba(168, 85, 247, 0.28) 0px, transparent 60%),
+                radial-gradient(at 100% 100%, rgba(236, 72, 153, 0.22) 0px, transparent 55%),
+                radial-gradient(at 0% 100%, rgba(6, 182, 212, 0.18) 0px, transparent 50%),
+                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 30px 30px, 30px 30px;
+            min-height: 100vh;
+        }
+
+        /* Glass HUD Container */
+        .glass-box {
+            background: rgba(11, 15, 29, 0.88);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.9), 0 0 30px rgba(168, 85, 247, 0.2);
+        }
+
+        /* Top VIP Creator Badge Glow */
+        .vip-badge {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(236, 72, 153, 0.25));
+            border: 1px solid rgba(236, 72, 153, 0.5);
+            box-shadow: 0 0 20px rgba(236, 72, 153, 0.4), inset 0 0 12px rgba(168, 85, 247, 0.3);
+            animation: badge-pulse 2.2s infinite alternate ease-in-out;
+        }
+        @keyframes badge-pulse {
+            0% { transform: scale(0.98); box-shadow: 0 0 15px rgba(236, 72, 153, 0.4); }
+            100% { transform: scale(1.02); box-shadow: 0 0 28px rgba(168, 85, 247, 0.7); }
+        }
+
+        /* Neon Inputs */
+        .cyber-input {
+            background: rgba(5, 8, 18, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .cyber-input-enc:focus {
+            border-color: #a855f7;
+            box-shadow: 0 0 22px rgba(168, 85, 247, 0.4);
+        }
+        .cyber-input-dec:focus {
+            border-color: #ec4899;
+            box-shadow: 0 0 22px rgba(236, 72, 153, 0.4);
+        }
+
+        /* Neon Action Buttons */
+        .btn-enc {
+            background: linear-gradient(135deg, #a855f7 0%, #6366f1 100%);
+            box-shadow: 0 4px 20px rgba(168, 85, 247, 0.45);
+        }
+        .btn-dec {
+            background: linear-gradient(135deg, #ec4899 0%, #d946ef 100%);
+            box-shadow: 0 4px 20px rgba(236, 72, 153, 0.45);
+        }
+
+        /* Modal Pop Animation */
+        .pop-in {
+            animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.85); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
 </head>
-<body>
-<header>
-  <h1>🤫 Emoji-Secret-Hub ⚡</h1>
-  <p>Encode secret messages into emojis — and decode them back.</p>
-  <span class="badge">🔐 Offline-first · No account · Private by design</span>
-</header>
+<body class="p-3 sm:p-6 flex items-center justify-center text-slate-100 relative">
 
-<main>
-  <label for="input">✍️ Your message / emoji cipher</label>
-  <textarea id="input" placeholder="Type a secret message… or paste emoji cipher text here"></textarea>
+    <div class="max-w-xl w-full glass-box rounded-3xl overflow-hidden shadow-2xl relative my-auto">
+        
+        <!-- Top Laser Accent -->
+        <div class="h-1.5 w-full bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500"></div>
 
-  <div class="row">
-    <button id="encodeBtn" type="button">🔒 Encode</button>
-    <button id="decodeBtn" type="button">🔓 Decode</button>
-  </div>
+        <!-- HEADER WITH TOP BRANDING -->
+        <div class="relative pt-6 pb-5 px-6 sm:px-8 text-center border-b border-white/10">
+            <div class="absolute -top-10 left-1/2 -translate-x-1/2 w-48 h-48 bg-purple-600/30 blur-3xl rounded-full pointer-events-none"></div>
 
-  <label for="output">📩 Result</label>
-  <textarea id="output" readonly placeholder="Your result will appear here…"></textarea>
+            <!-- 🔥 TOP SPOT: MADE BY NAH!YAN? 🔥 -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full vip-badge mb-3">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                <span class="text-xs text-purple-200 font-semibold tracking-wide">CREATOR HUB:</span>
+                <span class="cyber-font text-xs sm:text-sm font-black tracking-widest bg-gradient-to-r from-yellow-300 via-pink-400 to-cyan-300 bg-clip-text text-transparent">
+                    Made by Nah!Yan?
+                </span>
+            </div>
 
-  <div class="row">
-    <button id="copyBtn" class="ghost" type="button">📋 Copy result</button>
-    <button id="clearBtn" class="ghost" type="button">🧹 Clear</button>
-  </div>
+            <!-- App Title -->
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-wide bg-gradient-to-r from-purple-300 via-pink-300 to-cyan-300 bg-clip-text text-transparent">
+                ইমোজি সিক্রেট হাব 🤫⚡
+            </h1>
+            <p class="text-xs text-slate-400 mt-1">গোপন কথা লুকিয়ে রাখো নিরাপদ ইমোজিতে — ইনস্ট্যান্ট কপি ও পেস্ট!</p>
 
-  <p id="status" role="status"></p>
-</main>
+            <!-- Mode Selector Switch -->
+            <div class="mt-5 flex p-1.5 bg-black/60 rounded-2xl border border-white/10 shadow-inner">
+                <button id="tabEncode" onclick="switchMode('encode')" class="flex-1 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-300 bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg shadow-purple-600/40 flex items-center justify-center gap-2">
+                    ✍️ এনকোডার
+                </button>
+                <button id="tabDecode" onclick="switchMode('decode')" class="flex-1 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-300 text-slate-400 hover:text-white flex items-center justify-center gap-2">
+                    🕵️‍♂️ ডিকোডার
+                </button>
+            </div>
+        </div>
 
-<footer>
-  Built by <strong>Nahiyan</strong> 👑 CEO, RED√LIST<br>
-  <a href="https://github.com/Nahiyan-coder-dev">GitHub</a>
-</footer>
+        <div class="p-5 sm:p-7 space-y-5">
+            
+            <!-- ENCODER SECTION -->
+            <div id="encoderSection" class="space-y-3.5">
+                <div class="flex justify-between items-center px-1">
+                    <label class="text-xs sm:text-sm font-bold text-purple-300 flex items-center gap-2">
+                        <span>📝</span> সাধারণ টেক্সট লিখুন:
+                    </label>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="smartPaste('encodeInput')" class="px-2.5 py-1 rounded-lg bg-purple-500/20 hover:bg-purple-500/35 border border-purple-500/40 text-purple-300 text-xs font-semibold flex items-center gap-1 transition">
+                            📋 পেস্ট
+                        </button>
+                        <button onclick="clearText('encodeInput', 'encodeOutput')" class="px-2 py-1 rounded-lg bg-white/5 hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 text-xs transition">✕</button>
+                    </div>
+                </div>
+                
+                <textarea id="encodeInput" rows="3" class="w-full p-4 rounded-2xl cyber-input cyber-input-enc text-slate-100 placeholder-slate-500 focus:outline-none text-base resize-none" placeholder="এখানে যা খুশি লেখো (বাংলা, ইংরেজি, নম্বর)..."></textarea>
+                
+                <button onclick="encodeText()" class="w-full py-3.5 btn-enc rounded-2xl font-bold text-white tracking-wide transition transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 cursor-pointer shadow-lg">
+                    <span>ইমোজিতে রূপান্তর করো</span> 🪄
+                </button>
 
-<script>
-"use strict";
-/* Emoji cipher: text -> UTF-8 -> Base64 -> one emoji per Base64 symbol.
-   Everything runs locally in the browser; nothing is sent anywhere. */
-const ALPHABET = [..."🍎🍐🍊🍋🍉🍇🍓🫐🍒🍑🥭🍍🥥🥝🍅🥑🍆🥕🌽🫑🥒🥬🥦🧄🧅🥔🍠🥐🥯🍞🥖🥨🧀🥚🍳🧈🥞🧇🥓🍗🍖🦴🌭🍔🍟🍕🥪🥙🧆🌮🌯🥗🥘🥫🍝🍜🍲🍛🍣🍱🥟🦪🍤🍙"];
-const PAD = "✨";
-const B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-const statusEl = document.getElementById("status");
-const inputEl = document.getElementById("input");
-const outputEl = document.getElementById("output");
+                <div class="mt-3">
+                    <div class="flex justify-between items-center mb-1.5 px-1">
+                        <label class="text-xs font-semibold text-slate-400">সিক্রেট ইমোজি কোড:</label>
+                        <!-- কপি করলেই ডায়লগ শুরু হবে -->
+                        <button onclick="copyToClipboard('encodeOutput', this, true)" class="px-2.5 py-1 rounded-lg bg-purple-500/20 hover:bg-purple-500/40 text-purple-300 border border-purple-500/30 text-xs font-semibold transition flex items-center gap-1">
+                            📋 কপি
+                        </button>
+                    </div>
+                    <textarea id="encodeOutput" rows="3" readonly class="w-full p-4 rounded-2xl cyber-input cyber-input-enc bg-black/75 text-lg sm:text-xl tracking-widest text-pink-400 resize-none font-sans" placeholder="🔒 তোমার সিক্রেট ইমোজি এখানে দেখা যাবে..."></textarea>
+                </div>
+            </div>
 
-function setStatus(msg){ statusEl.textContent = msg; }
+            <!-- DECODER SECTION -->
+            <div id="decoderSection" class="space-y-3.5 hidden">
+                <div class="flex justify-between items-center px-1">
+                    <label class="text-xs sm:text-sm font-bold text-pink-300 flex items-center gap-2">
+                        <span>🧩</span> ইমোজি কোড পেস্ট করো:
+                    </label>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="smartPaste('decodeInput', true)" class="px-2.5 py-1 rounded-lg bg-pink-500/20 hover:bg-pink-500/35 border border-pink-500/40 text-pink-300 text-xs font-semibold flex items-center gap-1 transition">
+                            📋 ওয়ান-ক্লিক পেস্ট
+                        </button>
+                        <button onclick="clearText('decodeInput', 'decodeOutput')" class="px-2 py-1 rounded-lg bg-white/5 hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 text-xs transition">✕</button>
+                    </div>
+                </div>
 
-function encode(text){
-  const bytes = new TextEncoder().encode(text);
-  let binary = "";
-  bytes.forEach(b => binary += String.fromCharCode(b));
-  const b64 = btoa(binary);
-  return [...b64].map(ch => ch === "=" ? PAD : ALPHABET[B64.indexOf(ch)]).join("");
-}
+                <textarea id="decodeInput" rows="3" class="w-full p-4 rounded-2xl cyber-input cyber-input-dec text-slate-100 placeholder-slate-500 focus:outline-none text-lg sm:text-xl tracking-widest resize-none" placeholder="এখানে ইমোজি কোড পেস্ট করো..."></textarea>
+                
+                <button onclick="decodeText()" class="w-full py-3.5 btn-dec rounded-2xl font-bold text-white tracking-wide transition transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 cursor-pointer shadow-lg">
+                    <span>আসল কথা উদ্ধার করো</span> 🕵️‍♂️
+                </button>
 
-function decode(cipher){
-  const symbols = [...cipher.trim()].filter(ch => ch !== "️");
-  const b64 = symbols.map(sym => {
-    if (sym === PAD) return "=";
-    const i = ALPHABET.indexOf(sym);
-    if (i === -1) throw new Error("Unknown symbol: " + sym);
-    return B64[i];
-  }).join("");
-  const binary = atob(b64);
-  const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
-  return new TextDecoder().decode(bytes);
-}
+                <div class="mt-3">
+                    <div class="flex justify-between items-center mb-1.5 px-1">
+                        <label class="text-xs font-semibold text-slate-400">ডিকোড করা মেসেজ:</label>
+                        <button onclick="copyToClipboard('decodeOutput', this, false)" class="px-2.5 py-1 rounded-lg bg-pink-500/20 hover:bg-pink-500/40 text-pink-300 border border-pink-500/30 text-xs font-semibold transition flex items-center gap-1">
+                            📋 কপি
+                        </button>
+                    </div>
+                    <textarea id="decodeOutput" rows="3" readonly class="w-full p-4 rounded-2xl cyber-input cyber-input-dec bg-black/75 text-slate-100 resize-none text-base font-sans" placeholder="🔓 আসল মেসেজ এখানে দেখা যাবে..."></textarea>
+                </div>
+            </div>
 
-document.getElementById("encodeBtn").addEventListener("click", () => {
-  const text = inputEl.value;
-  if (!text.trim()){ setStatus("✍️ Type a message first."); return; }
-  outputEl.value = encode(text);
-  setStatus("🔒 Encoded! Copy the emojis and send them to your friend.");
-});
+        </div>
 
-document.getElementById("decodeBtn").addEventListener("click", () => {
-  const cipher = inputEl.value;
-  if (!cipher.trim()){ setStatus("📩 Paste the emoji cipher first."); return; }
-  try{
-    outputEl.value = decode(cipher);
-    setStatus("🔓 Decoded successfully!");
-  }catch(e){
-    outputEl.value = "";
-    setStatus("⚠️ That doesn't look like a valid Emoji-Secret-Hub cipher.");
-  }
-});
+        <!-- Clean Footer -->
+        <div class="py-3 px-5 bg-black/80 border-t border-white/5 flex items-center justify-between text-[11px] text-slate-500 font-medium">
+            <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span> 100% Offline & Private Safe Cipher</span>
+            <span class="cyber-font text-purple-400 font-bold tracking-wider">v3.0 PRO</span>
+        </div>
 
-document.getElementById("copyBtn").addEventListener("click", async () => {
-  if (!outputEl.value){ setStatus("Nothing to copy yet."); return; }
-  try{
-    await navigator.clipboard.writeText(outputEl.value);
-    setStatus("📋 Copied to clipboard!");
-  }catch(e){
-    outputEl.select();
-    document.execCommand("copy");
-    setStatus("📋 Copied to clipboard!");
-  }
-});
+    </div>
 
-document.getElementById("clearBtn").addEventListener("click", () => {
-  inputEl.value = ""; outputEl.value = ""; setStatus("");
-  inputEl.focus();
-});
-</script>
+    <!-- 🌟 STAGE 1 MODAL: "একটা কথা বলবো?" 🌟 -->
+    <div id="modalStep1" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 hidden">
+        <div class="max-w-xs w-full bg-slate-900 border border-purple-500/50 rounded-3xl p-6 text-center shadow-2xl pop-in">
+            <div class="inline-flex items-center justify-center gap-2 px-4 py-2 mx-auto mb-3 rounded-full bg-purple-500/20 border border-purple-500/40 text-2xl shadow-lg whitespace-nowrap">
+                <span>🥺</span>
+                <span class="tracking-tighter">👉👈</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">একটা কথা বলবো?</h3>
+            <p class="text-xs text-slate-400 mb-5">তোমার সাথে খুবই জরুরি একটা সিক্রেট শেয়ার করার ছিলো...</p>
+            <div class="flex gap-2">
+                <!-- ক্রস/না চাপলে ঝাড়ি দেওয়ার পপ-আপ -->
+                <button onclick="showRageModal()" class="flex-1 py-2.5 rounded-xl bg-white/5 hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 text-xs font-semibold transition border border-white/5">না থাক ✕</button>
+                <button onclick="proceedToStep2()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 text-white text-xs font-bold shadow-lg shadow-purple-500/30 transition hover:brightness-110">হ্যাঁ, বলো! ❤️</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🌟 STAGE 2 MODAL: "নাহিয়ান অনেক কষ্ট করে..." 🌟 -->
+    <div id="modalStep2" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 hidden">
+        <div class="max-w-xs w-full bg-slate-900 border border-pink-500/50 rounded-3xl p-6 text-center shadow-2xl pop-in">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-pink-500/20 border border-pink-500/40 flex items-center justify-center text-2xl shadow-lg animate-bounce">
+                ☕❤️
+            </div>
+            <h3 class="text-base font-extrabold text-pink-400 mb-2">নাহিয়ানকে একটু সাপোর্ট করো!</h3>
+            <p class="text-xs text-slate-300 leading-relaxed mb-5">
+                <strong class="text-white">নাহিয়ান</strong> অনেক কষ্ট করে এই জোস অ্যাপসটা বানিয়েছে। ওকে একটু ভালোবেসে সাপোর্ট আর সাহায্য করো প্লিজ! 🥺✨
+            </p>
+            <div class="flex flex-col gap-2">
+                <!-- হ্যাঁ চাপলে নগদ পেমেন্ট উইন্ডো আসবে -->
+                <button onclick="proceedToNogodModal()" class="w-full py-3 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 text-white text-xs font-bold shadow-lg shadow-pink-500/30 transition hover:brightness-110 flex items-center justify-center gap-1.5">
+                    <span>হ্যাঁ, অবশ্যই সাপোর্ট করবো!</span> 🚀
+                </button>
+                <button onclick="closeModal('modalStep2')" class="w-full py-2 rounded-xl bg-white/5 text-slate-400 text-xs font-semibold hover:bg-white/10 transition">
+                    পরে করবো ✕
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🌟 STAGE 3 MODAL: নগদ পেমেন্ট উইন্ডো 🌟 -->
+    <div id="modalNogod" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 hidden">
+        <div class="max-w-xs w-full bg-slate-900 border border-orange-500/50 rounded-3xl p-6 text-center shadow-2xl pop-in relative">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-orange-500/20 border border-orange-500/40 flex items-center justify-center text-2xl shadow-lg">
+                💸
+            </div>
+            <h3 class="text-base font-extrabold text-orange-400 mb-1">নগদ একাউন্ট নাম্বার</h3>
+            <p class="text-xs text-slate-400 mb-4">নাহিয়ানকে ভালোবেসে যেকোনো অ্যামাউন্ট পাঠাতে পারো ❤️</p>
+            
+            <!-- নগদ নাম্বার বক্স (তোর আসল নম্বর বসিয়ে নিস) -->
+            <div class="bg-black/70 p-3.5 rounded-2xl border border-orange-500/30 mb-5 flex items-center justify-center">
+                <span id="nogodNumber" class="mono text-lg font-extrabold tracking-wider text-orange-300">01714832312</span>
+            </div>
+
+            <!-- কপি অথবা বাতিল বাটন -->
+            <div class="flex gap-2">
+                <button onclick="closeModal('modalNogod')" class="flex-1 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 text-xs font-semibold transition border border-white/5">
+                    বাতিল ✕
+                </button>
+                <button id="btnCopyNogod" onclick="copyNogodNumber()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-white text-xs font-bold shadow-lg shadow-orange-500/30 transition hover:brightness-110 flex items-center justify-center gap-1">
+                    <span>কপি করুন</span> 📋
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🌟 RAGE MODAL: "যা দুষ্টু তুই আর আমার অ্যাপস ইউজ করবি না" 🌟 -->
+    <div id="modalRage" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 hidden">
+        <div class="max-w-xs w-full bg-slate-900 border border-rose-500/50 rounded-3xl p-6 text-center shadow-2xl pop-in">
+            <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-rose-500/20 border border-rose-500/40 flex items-center justify-center text-3xl shadow-lg animate-pulse">
+                😤💔
+            </div>
+            <h3 class="text-lg font-black text-rose-400 mb-2">হুহ! রাগ করেছি!</h3>
+            <p class="text-sm font-bold text-slate-200 leading-relaxed mb-6">
+                যা দুষ্টু, তুই আর আমার অ্যাপস ইউজ করবি না! 😡💨
+            </p>
+            <button onclick="closeModal('modalRage')" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow-lg shadow-rose-600/30 transition">
+                আরে মাফ চাই, রাগ করিস না! 🥺
+            </button>
+        </div>
+    </div>
+
+    <!-- Script Logic -->
+    <script>
+        function switchMode(mode) {
+            const encSec = document.getElementById('encoderSection');
+            const decSec = document.getElementById('decoderSection');
+            const tabEnc = document.getElementById('tabEncode');
+            const tabDec = document.getElementById('tabDecode');
+
+            if (mode === 'encode') {
+                encSec.classList.remove('hidden');
+                decSec.classList.add('hidden');
+                tabEnc.className = "flex-1 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-300 bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg shadow-purple-600/40 flex items-center justify-center gap-2";
+                tabDec.className = "flex-1 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-300 text-slate-400 hover:text-white flex items-center justify-center gap-2";
+            } else {
+                encSec.classList.add('hidden');
+                decSec.classList.remove('hidden');
+                tabDec.className = "flex-1 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-300 bg-gradient-to-r from-pink-600 to-purple-600 text-white shadow-lg shadow-pink-600/40 flex items-center justify-center gap-2";
+                tabEnc.className = "flex-1 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-300 text-slate-400 hover:text-white flex items-center justify-center gap-2";
+            }
+        }
+
+        // 16 Cool Cyber Emojis (0-9, a-f)
+        const emojiMap = {
+            '0': '🚀', '1': '🛸', '2': '⚡', '3': '🔥',
+            '4': '💎', '5': '🌌', '6': '🪐', '7': '🦊',
+            '8': '🐬', '9': '🐼', 'a': '👾', 'b': '🎮',
+            'c': '🔮', 'd': '✨', 'e': '🎯', 'f': '🧿'
+        };
+        
+        const reverseMap = {};
+        for (let key in emojiMap) {
+            reverseMap[emojiMap[key]] = key;
+        }
+
+        // UTF-8 Hex Encoder
+        function stringToHex(str) {
+            let hex = '';
+            for (let i = 0; i < str.length; i++) {
+                let codePoint = str.codePointAt(i);
+                if (codePoint > 0xffff) i++; 
+
+                if (codePoint <= 0x7f) {
+                    hex += codePoint.toString(16).padStart(2, '0');
+                } else if (codePoint <= 0x7ff) {
+                    hex += (0xc0 | (codePoint >> 6)).toString(16).padStart(2, '0');
+                    hex += (0x80 | (codePoint & 0x3f)).toString(16).padStart(2, '0');
+                } else if (codePoint <= 0xffff) {
+                    hex += (0xe0 | (codePoint >> 12)).toString(16).padStart(2, '0');
+                    hex += (0x80 | ((codePoint >> 6) & 0x3f)).toString(16).padStart(2, '0');
+                    hex += (0x80 | (codePoint & 0x3f)).toString(16).padStart(2, '0');
+                } else {
+                    hex += (0xf0 | (codePoint >> 18)).toString(16).padStart(2, '0');
+                    hex += (0x80 | ((codePoint >> 12) & 0x3f)).toString(16).padStart(2, '0');
+                    hex += (0x80 | ((codePoint >> 6) & 0x3f)).toString(16).padStart(2, '0');
+                    hex += (0x80 | (codePoint & 0x3f)).toString(16).padStart(2, '0');
+                }
+            }
+            return hex.toLowerCase();
+        }
+
+        // UTF-8 Hex Decoder
+        function hexToString(hex) {
+            if (hex.length % 2 !== 0) return "⚠️ ভুল বা বিকৃত ইমোজি কোড!";
+            let bytes = [];
+            for (let i = 0; i < hex.length; i += 2) {
+                bytes.push(parseInt(hex.substr(i, 2), 16));
+            }
+
+            let result = '';
+            let i = 0;
+            while (i < bytes.length) {
+                let byte1 = bytes[i++];
+                if (byte1 <= 0x7f) {
+                    result += String.fromCodePoint(byte1);
+                } else if (byte1 >= 0xc0 && byte1 <= 0xdf) {
+                    let byte2 = bytes[i++];
+                    result += String.fromCodePoint(((byte1 & 0x1f) << 6) | (byte2 & 0x3f));
+                } else if (byte1 >= 0xe0 && byte1 <= 0xef) {
+                    let byte2 = bytes[i++];
+                    let byte3 = bytes[i++];
+                    result += String.fromCodePoint(((byte1 & 0x0f) << 12) | ((byte2 & 0x3f) << 6) | (byte3 & 0x3f));
+                } else if (byte1 >= 0xf0 && byte1 <= 0xf7) {
+                    let byte2 = bytes[i++];
+                    let byte3 = bytes[i++];
+                    let byte4 = bytes[i++];
+                    result += String.fromCodePoint(((byte1 & 0x07) << 18) | ((byte2 & 0x3f) << 12) | ((byte3 & 0x3f) << 6) | (byte4 & 0x3f));
+                }
+            }
+            return result;
+        }
+
+        function encodeText() {
+            try {
+                const input = document.getElementById('encodeInput').value;
+                if (!input || input.trim() === '') {
+                    document.getElementById('encodeOutput').value = '';
+                    return;
+                }
+                const hex = stringToHex(input);
+                let emojis = '';
+                for (let char of hex) {
+                    emojis += emojiMap[char] || '';
+                }
+                document.getElementById('encodeOutput').value = emojis;
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        function decodeText() {
+            try {
+                const input = document.getElementById('decodeInput').value;
+                if (!input || input.trim() === '') {
+                    document.getElementById('decodeOutput').value = '';
+                    return;
+                }
+                
+                const emojiArray = Array.from(input); 
+                let hex = '';
+                for (let emoji of emojiArray) {
+                    if (reverseMap[emoji] !== undefined) {
+                        hex += reverseMap[emoji];
+                    }
+                }
+                
+                if (!hex) {
+                    document.getElementById('decodeOutput').value = "⚠️ কোনো বৈধ সাইফার ইমোজি পাওয়া যায়নি!";
+                    return;
+                }
+
+                document.getElementById('decodeOutput').value = hexToString(hex);
+            } catch (err) {
+                console.error(err);
+                document.getElementById('decodeOutput').value = "⚠️ ডিকোড করতে সমস্যা হয়েছে!";
+            }
+        }
+
+        // Modal Controls
+        function proceedToStep2() {
+            document.getElementById('modalStep1').classList.add('hidden');
+            document.getElementById('modalStep2').classList.remove('hidden');
+        }
+
+        function showRageModal() {
+            document.getElementById('modalStep1').classList.add('hidden');
+            document.getElementById('modalRage').classList.remove('hidden');
+        }
+
+        function proceedToNogodModal() {
+            document.getElementById('modalStep2').classList.add('hidden');
+            document.getElementById('modalNogod').classList.remove('hidden');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        // নগদ নম্বর কপি করার ফাংশন
+        function copyNogodNumber() {
+            const numText = document.getElementById('nogodNumber').innerText;
+            const btn = document.getElementById('btnCopyNogod');
+
+            navigator.clipboard.writeText(numText).then(() => {
+                const orig = btn.innerHTML;
+                btn.innerHTML = "✓ কপিড!";
+                btn.classList.add('bg-emerald-600');
+                setTimeout(() => {
+                    btn.innerHTML = orig;
+                    btn.classList.remove('bg-emerald-600');
+                }, 1800);
+            }).catch(() => {
+                alert("নম্বর কপি হয়েছে: " + numText);
+            });
+        }
+
+        async function smartPaste(targetId, autoDecode = false) {
+            const target = document.getElementById(targetId);
+            if (navigator.clipboard && navigator.clipboard.readText) {
+                try {
+                    const text = await navigator.clipboard.readText();
+                    if (text) {
+                        target.value = text;
+                        if (autoDecode) decodeText();
+                        return;
+                    }
+                } catch (err) {}
+            }
+            target.focus();
+            target.select();
+        }
+
+        function copyToClipboard(elementId, btn, triggerSupportModal = false) {
+            const copyText = document.getElementById(elementId);
+            if (!copyText.value) return;
+
+            const executeAfterCopy = () => {
+                const originalText = btn.innerHTML;
+                btn.innerHTML = "✓ কপিড!";
+                btn.classList.add('bg-emerald-600', 'text-white');
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.classList.remove('bg-emerald-600', 'text-white');
+                }, 1600);
+
+                if (triggerSupportModal) {
+                    setTimeout(() => {
+                        document.getElementById('modalStep1').classList.remove('hidden');
+                    }, 400);
+                }
+            };
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(copyText.value)
+                    .then(executeAfterCopy)
+                    .catch(() => {
+                        copyText.select();
+                        document.execCommand('copy');
+                        executeAfterCopy();
+                    });
+            } else {
+                copyText.select();
+                document.execCommand('copy');
+                executeAfterCopy();
+            }
+        }
+
+        function clearText(inId, outId) {
+            document.getElementById(inId).value = '';
+            document.getElementById(outId).value = '';
+        }
+    </script>
 </body>
 </html>
