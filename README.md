@@ -74,6 +74,8 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) to get started
 **Nahiyan** — App Developer | CEO, RED√LIST 👑
 
 - 🐙 GitHub: [@Nahiyan-coder-dev](https://github.com/Nahiyan-coder-dev)
+- 📱 Telegram: [@NAHIYAN6969](https://t.me/NAHIYAN6969)
+- 👑 RED√LIST: [t.me/redguild](https://t.me/redguild)
 
 ---
 
