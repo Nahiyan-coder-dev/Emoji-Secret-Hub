@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emoji-Secret-Hub 🤫⚡</title>
+<meta name="description" content="A secure, offline-first emoji cipher app to encode and decode secret text messages. Built by Nahiyan.">
+<style>
+  :root{
+    --bg:#0d1117; --card:#161b22; --border:#30363d;
+    --text:#e6edf3; --muted:#8b949e; --accent:#f778ba; --accent2:#79c0ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:radial-gradient(1000px 500px at 50% -10%,#2a1a3a 0%,var(--bg) 60%);
+    color:var(--text);min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;padding:32px 16px;
+  }
+  header{text-align:center;margin-bottom:24px}
+  header h1{font-size:2rem;letter-spacing:.5px}
+  header p{color:var(--muted);margin-top:8px}
+  .badge{display:inline-block;margin-top:12px;padding:4px 12px;border:1px solid var(--border);
+    border-radius:999px;font-size:.8rem;color:var(--accent2)}
+  main{width:100%;max-width:640px;background:var(--card);border:1px solid var(--border);
+    border-radius:16px;padding:24px;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+  label{display:block;font-weight:600;margin:16px 0 8px}
+  label:first-child{margin-top:0}
+  textarea{
+    width:100%;min-height:110px;resize:vertical;padding:14px;border-radius:12px;
+    border:1px solid var(--border);background:var(--bg);color:var(--text);
+    font-size:1.05rem;line-height:1.6;outline:none;
+  }
+  textarea:focus{border-color:var(--accent)}
+  .row{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+  button{
+    flex:1;min-width:140px;padding:14px;border:none;border-radius:12px;cursor:pointer;
+    font-size:1rem;font-weight:700;color:#0d1117;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    transition:transform .1s ease,opacity .1s ease;
+  }
+  button:hover{opacity:.92}
+  button:active{transform:scale(.98)}
+  button.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+  #status{min-height:1.4em;margin-top:14px;color:var(--muted);font-size:.9rem;text-align:center}
+  footer{margin-top:24px;color:var(--muted);font-size:.85rem;text-align:center;line-height:1.8}
+  footer a{color:var(--accent2);text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>🤫 Emoji-Secret-Hub ⚡</h1>
+  <p>Encode secret messages into emojis — and decode them back.</p>
+  <span class="badge">🔐 Offline-first · No account · Private by design</span>
+</header>
+
+<main>
+  <label for="input">✍️ Your message / emoji cipher</label>
+  <textarea id="input" placeholder="Type a secret message… or paste emoji cipher text here"></textarea>
+
+  <div class="row">
+    <button id="encodeBtn" type="button">🔒 Encode</button>
+    <button id="decodeBtn" type="button">🔓 Decode</button>
+  </div>
+
+  <label for="output">📩 Result</label>
+  <textarea id="output" readonly placeholder="Your result will appear here…"></textarea>
+
+  <div class="row">
+    <button id="copyBtn" class="ghost" type="button">📋 Copy result</button>
+    <button id="clearBtn" class="ghost" type="button">🧹 Clear</button>
+  </div>
+
+  <p id="status" role="status"></p>
+</main>
+
+<footer>
+  Built by <strong>Nahiyan</strong> 👑 CEO, RED√LIST<br>
+  <a href="https://github.com/Nahiyan-coder-dev">GitHub</a> ·
+  <a href="https://www.youtube.com/@RongtuliCartoonOfficial">🎨 রঙতুলি কার্টুন অফিসিয়াল</a>
+</footer>
+
+<script>
+"use strict";
+/* Emoji cipher: text -> UTF-8 -> Base64 -> one emoji per Base64 symbol.
+   Everything runs locally in the browser; nothing is sent anywhere. */
+const ALPHABET = [..."🍎🍐🍊🍋🍉🍇🍓🫐🍒🍑🥭🍍🥥🥝🍅🥑🍆🥕🌽🫑🥒🥬🥦🧄🧅🥔🍠🥐🥯🍞🥖🥨🧀🥚🍳🧈🥞🧇🥓🍗🍖🦴🌭🍔🍟🍕🥪🥙🧆🌮🌯🥗🥘🥫🍝🍜🍲🍛🍣🍱🥟🦪🍤🍙"];
+const PAD = "✨";
+const B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+const statusEl = document.getElementById("status");
+const inputEl = document.getElementById("input");
+const outputEl = document.getElementById("output");
+
+function setStatus(msg){ statusEl.textContent = msg; }
+
+function encode(text){
+  const bytes = new TextEncoder().encode(text);
+  let binary = "";
+  bytes.forEach(b => binary += String.fromCharCode(b));
+  const b64 = btoa(binary);
+  return [...b64].map(ch => ch === "=" ? PAD : ALPHABET[B64.indexOf(ch)]).join("");
+}
+
+function decode(cipher){
+  const symbols = [...cipher.trim()].filter(ch => ch !== "️");
+  const b64 = symbols.map(sym => {
+    if (sym === PAD) return "=";
+    const i = ALPHABET.indexOf(sym);
+    if (i === -1) throw new Error("Unknown symbol: " + sym);
+    return B64[i];
+  }).join("");
+  const binary = atob(b64);
+  const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
+document.getElementById("encodeBtn").addEventListener("click", () => {
+  const text = inputEl.value;
+  if (!text.trim()){ setStatus("✍️ Type a message first."); return; }
+  outputEl.value = encode(text);
+  setStatus("🔒 Encoded! Copy the emojis and send them to your friend.");
+});
+
+document.getElementById("decodeBtn").addEventListener("click", () => {
+  const cipher = inputEl.value;
+  if (!cipher.trim()){ setStatus("📩 Paste the emoji cipher first."); return; }
+  try{
+    outputEl.value = decode(cipher);
+    setStatus("🔓 Decoded successfully!");
+  }catch(e){
+    outputEl.value = "";
+    setStatus("⚠️ That doesn't look like a valid Emoji-Secret-Hub cipher.");
+  }
+});
+
+document.getElementById("copyBtn").addEventListener("click", async () => {
+  if (!outputEl.value){ setStatus("Nothing to copy yet."); return; }
+  try{
+    await navigator.clipboard.writeText(outputEl.value);
+    setStatus("📋 Copied to clipboard!");
+  }catch(e){
+    outputEl.select();
+    document.execCommand("copy");
+    setStatus("📋 Copied to clipboard!");
+  }
+});
+
+document.getElementById("clearBtn").addEventListener("click", () => {
+  inputEl.value = ""; outputEl.value = ""; setStatus("");
+  inputEl.focus();
+});
+</script>
+</body>
+</html>
