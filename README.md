@@ -75,7 +75,6 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) to get started
 **Nahiyan** — App Developer | CEO, RED√LIST 👑
 
 - 🐙 GitHub: [@Nahiyan-coder-dev](https://github.com/Nahiyan-coder-dev)
-- 🎨 YouTube: [রঙতুলি কার্টুন অফিসিয়াল](https://www.youtube.com/@RongtuliCartoonOfficial)
 
 ---
 
